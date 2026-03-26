@@ -1,0 +1,151 @@
+.section {
+  background: var(--color-surface);
+  padding: var(--section-pad);
+}
+
+.inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 6rem;
+  align-items: start;
+}
+
+/* Left */
+.left {
+  position: sticky;
+  top: 6rem;
+}
+
+.eyebrow {
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 3.5vw, 3.8rem);
+  font-weight: 300;
+  color: var(--color-white);
+  line-height: 1.1;
+}
+
+.title em {
+  font-style: italic;
+  color: var(--color-gold);
+}
+
+.desc {
+  margin-top: 1.5rem;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  line-height: 1.8;
+  max-width: 34ch;
+}
+
+.imgFrame {
+  margin-top: 2.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.imgFrame img {
+  width: 100%;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  filter: grayscale(20%) brightness(0.75);
+}
+
+.imgCaption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 1.5rem;
+  background: linear-gradient(to top, rgba(13,13,13,0.85), transparent);
+}
+
+.imgCaption span {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--color-gold-light);
+}
+
+/* Right - service cards */
+.right {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.card {
+  background: var(--color-bg);
+  padding: 2.5rem;
+  border-left: 2px solid transparent;
+  transition: border-color 0.3s, background 0.3s;
+}
+
+.card:hover {
+  border-left-color: var(--color-gold);
+  background: rgba(201, 169, 110, 0.03);
+}
+
+.cardTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.icon {
+  font-size: 1.5rem;
+  color: var(--color-gold-dim);
+  transition: color 0.3s;
+}
+
+.card:hover .icon {
+  color: var(--color-gold);
+}
+
+.num {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 300;
+  color: var(--color-border);
+  line-height: 1;
+}
+
+.cardTitle {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: var(--color-white);
+}
+
+.cardDesc {
+  color: var(--color-muted);
+  font-size: 0.88rem;
+  line-height: 1.8;
+  margin-top: 0.75rem;
+}
+
+@media (max-width: 900px) {
+  .inner {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .left {
+    position: static;
+  }
+
+  .imgFrame {
+    display: none;
+  }
+}
